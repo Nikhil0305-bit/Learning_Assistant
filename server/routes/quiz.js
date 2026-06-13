@@ -1,0 +1,11 @@
+import express from 'express';
+import { generateQuiz, getQuizzes, getQuiz, submitQuiz, deleteQuiz } from '../controllers/quizController.js';
+import { authenticate } from '../middleware/auth.js';
+const router = express.Router();
+router.use(authenticate);
+router.post('/generate', generateQuiz);
+router.get('/', getQuizzes);
+router.get('/:id', getQuiz);
+router.post('/:id/submit', submitQuiz);
+router.delete('/:id', deleteQuiz);
+export default router;

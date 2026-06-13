@@ -1,0 +1,11 @@
+import express from 'express';
+import { sendMessage, getConversations, getConversation, deleteConversation, explainConcept } from '../controllers/chatController.js';
+import { authenticate } from '../middleware/auth.js';
+const router = express.Router();
+router.use(authenticate);
+router.post('/message', sendMessage);
+router.post('/explain', explainConcept);
+router.get('/conversations', getConversations);
+router.get('/conversations/:id', getConversation);
+router.delete('/conversations/:id', deleteConversation);
+export default router;
